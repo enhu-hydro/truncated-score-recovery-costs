@@ -1,0 +1,4 @@
+condition,node,probe,truth,A,B,NN
+Q-Amazon-s5,431,1,0,2,2,2
+Q-Amazon-s5,19131,2,1,1,2,2
+Q-Amazon-s5,21775,1,2,1,2,1

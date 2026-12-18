@@ -1,0 +1,804 @@
+{
+  "schema_version": "v21_model_provenance_registry_v1",
+  "summary": {
+    "resolution_of_qwen7b_embed_head_conflict": "The embed_weight_head_4096_f32_sha256 difference between results/supp/rev_v15_xml_probe_baseline.jsonl (3286878014a7a9e5..., model_identity_sha256=4fa0c5873ee37f41...) and results/supp/rev_v20_b2_val_reload_audit.json (78bb342ac9904b92..., model_identity_sha256=62ad320e865227e6...) arises because v15/v17/v18 suites loaded Qwen/Qwen2.5-1.5B and Qwen/Qwen2.5-7B (Base checkpoints; exact 4/4 key_file_sha256 match to HF Hub, tokenizer_config.json=c91efca15ceff6e9...), whereas the primary 675-run grid, matched 280-run suite, ablations/dim/freetext/multihop/BFS suites, scorer audits, v14 suites, and B2 audit loaded Qwen/Qwen2.5-1.5B-Instruct and Qwen/Qwen2.5-7B-Instruct (tokenizer_config.json=5b5d4f65d0acd3b2...). All four Qwen2.5 checkpoints share the bit-identical BPE vocabulary file tokenizer.json (c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539), while Base vs. Instruct weights differ. lmsys/vicuna-7b-v1.5 uses one bit-identical directory (5be9de8109d08c8f...) across all suites. Every statistical comparison and table in the paper is strictly within-variant (zero cross-variant pooling).",
+    "qwen25_shared_bpe_tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "total_audited_archives": 26,
+    "distinct_hf_checkpoints": 5,
+    "distinct_observed_model_identities": 7,
+    "all_suites_within_variant_pure": true
+  },
+  "official_hf_reference": {
+    "qwen15_instruct": {
+      "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "hf_main_commit_sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "key_file_sha256": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+      }
+    },
+    "qwen7b_instruct": {
+      "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "hf_main_commit_sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "key_file_sha256": {
+        "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+      }
+    },
+    "qwen15_base": {
+      "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+      "hf_main_commit_sha": "8faed761d45a263340a0528343f099c05c9a4323",
+      "key_file_sha256": {
+        "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+        "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      }
+    },
+    "qwen7b_base": {
+      "hf_repo_id": "Qwen/Qwen2.5-7B",
+      "hf_main_commit_sha": "d149729398750b98c0af14eb82c78cfe92750796",
+      "key_file_sha256": {
+        "config.json": "267ce68584c5f24c3b267d934db2de68dd21d1ca677fb78ed809eb60067f7642",
+        "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      }
+    },
+    "vicuna7b_v15": {
+      "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+      "hf_main_commit_sha": "3321f76e3f527bd14065daf69dad9344000a201d",
+      "key_file_sha256": {
+        "config.json": "e122b598d0734b489590e99e3b3562a11ce67ea13bce390a7868b4f73ae6e615",
+        "tokenizer_config.json": "1cbc84c8a5b41e0ec24e0da66677773569fb0ccfa753d5d184e343e2ec3815a0",
+        "tokenizer.json": null,
+        "generation_config.json": "2b4818acc825ace1ce4a9daed9838645d103990a451adba4bc90696e38d3fc1f"
+      }
+    }
+  },
+  "observed_identity_catalog": {
+    "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03": {
+      "variant_id": "qwen15_instruct",
+      "model_tag": "qwen15",
+      "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "variant_kind": "instruct",
+      "source_environment": "primary_a800_mirror",
+      "tokenizer_verified_against": "results/supp/rev_tokenizer_audit.json (tokenizer_config.json=5b5d4f65..., tokenizer.json=c0382117...)",
+      "embed_head_4096_f32_sha256": null,
+      "note": "Primary grid, matched suite, ablations, dim scaling, free-text XML, multihop/BFS, and scorer audits."
+    },
+    "995fe3d0f0a86ac40a402a923f6550b900e56f257360a1e32eaa2a61d1613043": {
+      "variant_id": "qwen15_instruct",
+      "model_tag": "qwen15",
+      "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "variant_kind": "instruct",
+      "source_environment": "hf_hub_snapshot_v14",
+      "tokenizer_verified_against": "HF Hub Qwen/Qwen2.5-1.5B-Instruct (tokenizer_config.json=5b5d4f65...); distinct directory SHA due to HF snapshot metadata vs local mirror; embed head not logged in v14",
+      "embed_head_4096_f32_sha256": null,
+      "note": "Self-contained v14 suites (CE factorial, probe posterior, split-0 ratio/KL, BF16/FP32 rescore); never pooled with Base."
+    },
+    "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7": {
+      "variant_id": "qwen15_base",
+      "model_tag": "qwen15",
+      "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+      "variant_kind": "base",
+      "source_environment": "hf_hub_snapshot_v15_v18",
+      "tokenizer_verified_against": "Exact 4/4 key_file_sha256 match to official HF Qwen/Qwen2.5-1.5B (config=0e8c8aa8..., tokenizer_config=c91efca1..., tokenizer=c0382117..., generation_config=8c970692...)",
+      "embed_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+      "note": "Self-contained v15 suites (Tolokers LN(2), XML probe baseline, 3-split ratio/KL) and v17/v18 routing & readout suites (Cora pilot, 8-cell screening, blind confirmation); shares bit-identical BPE tokenizer.json with Instruct but has distinct Base weights."
+    },
+    "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd": {
+      "variant_id": "qwen7b_instruct",
+      "model_tag": "qwen7b",
+      "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "variant_kind": "instruct",
+      "source_environment": "primary_a800_mirror",
+      "tokenizer_verified_against": "results/supp/rev_tokenizer_audit.json (tokenizer_config.json=5b5d4f65..., tokenizer.json=c0382117...); identical directory SHA across primary grid and B2 validation-reload audit",
+      "embed_head_4096_f32_sha256": "78bb342ac9904b92cdacfdd4af422b746be6cb62a2b06e602a402a62cacd397f",
+      "note": "Primary grid, matched suite, ablations, dim scaling, free-text XML, multihop/BFS, scorer audits, and B2 reload audit."
+    },
+    "833d2d6c3f869b7e4ed450a42d0d52acdec2b2cdbd53b5b35eac87954fb15378": {
+      "variant_id": "qwen7b_instruct",
+      "model_tag": "qwen7b",
+      "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "variant_kind": "instruct",
+      "source_environment": "hf_hub_snapshot_v14",
+      "tokenizer_verified_against": "HF Hub Qwen/Qwen2.5-7B-Instruct (tokenizer_config.json=5b5d4f65...); distinct directory SHA due to HF snapshot metadata vs local mirror; embed head not logged in v14",
+      "embed_head_4096_f32_sha256": null,
+      "note": "Self-contained v14 Roman-Empire BF16/FP32 trained-checkpoint rescore."
+    },
+    "4fa0c5873ee37f4113d61261228fb0bb18556afddd4f2bca33fd40d8d1b30fdf": {
+      "variant_id": "qwen7b_base",
+      "model_tag": "qwen7b",
+      "hf_repo_id": "Qwen/Qwen2.5-7B",
+      "variant_kind": "base",
+      "source_environment": "hf_hub_snapshot_v15",
+      "tokenizer_verified_against": "Exact 4/4 key_file_sha256 match to official HF Qwen/Qwen2.5-7B (config=267ce685..., tokenizer_config=c91efca1..., tokenizer=c0382117..., generation_config=8c970692...)",
+      "embed_head_4096_f32_sha256": "3286878014a7a9e548c7a537c3e3412964d74e445991e36cacec9555e4aa5d0f",
+      "note": "Self-contained v15 XML probe baseline (10 rows on Cora s=0,1); distinct Base weights explain embed_head_4096_f32_sha256 difference vs B2 Instruct (78bb342a...); never pooled with Instruct."
+    },
+    "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057": {
+      "variant_id": "vicuna7b_v15",
+      "model_tag": "vicuna7b",
+      "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+      "variant_kind": "instruct",
+      "source_environment": "bit_identical_all_suites",
+      "tokenizer_verified_against": "Exact config.json (e122b598...) and tokenizer_config.json (1cbc84c8...) match to official HF lmsys/vicuna-7b-v1.5; bit-identical model_identity_sha256 across primary, matched, ablations, free-text, scorer audits, and v18 blind confirmation",
+      "embed_head_4096_f32_sha256": "d5ad504af802b10d1e99cf075f3c37ce758a9678bd28f978c9936a316215b370",
+      "note": "Single bit-identical directory across every Vicuna-7B-v1.5 suite."
+    }
+  },
+  "suites": {
+    "results/paper3_r6_primary.jsonl": {
+      "file_sha256": "78b7abc63e11aeb664035bbb257ed9dafa518ac820aa2f72999241c8a6d3ef14",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 225
+        },
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 225
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 225
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_matched_suite.jsonl": {
+      "file_sha256": "1a208be0987e7331b5c1a91a3c682db672e3c46c7fe9e5815b9341522041d64c",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 120
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 80
+        },
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 80
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_exact_bfs_multihop.jsonl": {
+      "file_sha256": "caaa07e522c7429ae676b2520663bddc1f1821accf2ace3ee531874cb2387e63",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 9
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 18
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/supp_ablations_r6.jsonl": {
+      "file_sha256": "76d852456ef4953c6d74d16d02be6cd3b0112621ac2c49e9f8a83665f2d6ec9a",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 84
+        },
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 42
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 84
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/supp_dim_scaling_r6.jsonl": {
+      "file_sha256": "fc274cf3d72e9d0f250a5ddd369d577fc04fdb82fd9e51b50614c387cd634c65",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 12
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 12
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/supp_gen_freetext_r6.jsonl": {
+      "file_sha256": "77ab154dbf9393a8b7875d0b45040bc10ce5f11b137b4c325ca4ec04075e38a0",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 24
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 24
+        },
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 16
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/supp_multihop_r6.jsonl": {
+      "file_sha256": "f160aeb05673db195c47f4d128b0035244a39068a65b55aa95f8cf40f797e84e",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 36
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 36
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v14_ce_factorial.jsonl": {
+      "file_sha256": "64d0a45d4a79997ce7359635569e279eab9cbd9fab411a721f2789d187e18ca3",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "995fe3d0f0a86ac40a402a923f6550b900e56f257360a1e32eaa2a61d1613043",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 48
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v14_probe_posterior.jsonl": {
+      "file_sha256": "a060fe26dd1864762708b11682b5bce2bbc9e168bdfa29582e18b7d79dca2f64",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "995fe3d0f0a86ac40a402a923f6550b900e56f257360a1e32eaa2a61d1613043",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 40
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v14_ratio_kl_controlled.jsonl": {
+      "file_sha256": "16cbf2c6a5c2d1e0d92f89c0bdfa6fb205a393e7f6c5d93be11ff82b02c23330",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "995fe3d0f0a86ac40a402a923f6550b900e56f257360a1e32eaa2a61d1613043",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "None"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 18
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v14_bf16_rescore.json": {
+      "file_sha256": "80d31cbf0af10e1cabd889d94ae3bb026d8441fca2484c84d4c9fd7b7ebe5674",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "995fe3d0f0a86ac40a402a923f6550b900e56f257360a1e32eaa2a61d1613043",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16",
+            "float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 2
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "833d2d6c3f869b7e4ed450a42d0d52acdec2b2cdbd53b5b35eac87954fb15378",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16",
+            "float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v15_tolokers_logodds.jsonl": {
+      "file_sha256": "f245c7ed9739850e43befa165966f927ed4a63f1f9703a977026e9a31bcf856f",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 12
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v15_xml_probe_baseline.jsonl": {
+      "file_sha256": "0145cca8ecd89128121d291f7619a96900625c0a8603723be796f08f650056d0",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 20
+        },
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_base",
+          "hf_repo_id": "Qwen/Qwen2.5-7B",
+          "variant_kind": "base",
+          "model_identity_sha256": "4fa0c5873ee37f4113d61261228fb0bb18556afddd4f2bca33fd40d8d1b30fdf",
+          "embed_weight_head_4096_f32_sha256": "3286878014a7a9e548c7a537c3e3412964d74e445991e36cacec9555e4aa5d0f",
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 10
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v15_ratio_kl_multisplit.jsonl": {
+      "file_sha256": "b4418205e2993d20b969d31dec0eaea013ff4be2e92b85fe0d64322ddd991900",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 108
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/rev_v20_b2_val_reload_audit.json": {
+      "file_sha256": "52429636ac81c972fe2eccead2624fb61b155181ca364d6790cde46c8b99fd60",
+      "models": [
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": "78bb342ac9904b92cdacfdd4af422b746be6cb62a2b06e602a402a62cacd397f",
+          "dtypes": [
+            "bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_qwen15.json": {
+      "file_sha256": "0118723d0758eb55cc16ae76f9ad7420905023b34e338321af5292d25b698da5",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_qwen15_fp32.json": {
+      "file_sha256": "2016e6b3d54f20840a4cc1aab4d176695bcd76694ccd3519bef0d0a9df19462e",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "02df2d7ca4035fb649b424d9a2156fa4c36a6442e3a2a96f683dc285bd33ab03",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_qwen7b.json": {
+      "file_sha256": "bb24315b1eab5584c34b49eea479cbe516b65f27dca23885f029ec86a86edfde",
+      "models": [
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_qwen7b_fp32.json": {
+      "file_sha256": "194caf41ae2129832cc9d925608edb0d28147575db7f0465f39b60256803b0f3",
+      "models": [
+        {
+          "model_tag": "qwen7b",
+          "variant_id": "qwen7b_instruct",
+          "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "62ad320e865227e67321001e7e6f56844dbbf82d8ae235da79190e9886f3a2dd",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_vicuna7b.json": {
+      "file_sha256": "ff93631649f6af8f6f85a32167459f5c4b0a9ba1461d57618974433cc30cbe49",
+      "models": [
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/supp/scorer_diff_audit_vicuna7b_fp32.json": {
+      "file_sha256": "25face4c9d9dde882ba2de33a770271d851aa4317ccab93e17321b6732ea8a79",
+      "models": [
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/v18/v17_cora_pilot_s0_ts0.jsonl": {
+      "file_sha256": "1c48a62edc70d36be02ed971f3cfa642f69ef284ec9dd7293baa09d67b46cb1b",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 7
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/v18/v18_noncora_screen.jsonl": {
+      "file_sha256": "eb853e1cab14dd195169f66553d88e50a690a86571af7f971e9b0e16eace183c",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 72
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/v18/blind_confirm_qwen15.jsonl": {
+      "file_sha256": "9ef52cf262a5317372f54605aa9227f2a61bff7482f350a2c038919efeec6f40",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "embed_weight_head_4096_f32_sha256": "572b4ba6fbcdd4fa6f2a33d46d3c08b9b9f96c8006a18b83698947cf53d9064e",
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 6
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/v18/blind_confirm_vicuna7b.jsonl": {
+      "file_sha256": "1cc4fb5bc89fd6e144f30f780bb3bc1bef8a32425e1b116cd89dfa46006881e5",
+      "models": [
+        {
+          "model_tag": "vicuna7b",
+          "variant_id": "vicuna7b_v15",
+          "hf_repo_id": "lmsys/vicuna-7b-v1.5",
+          "variant_kind": "instruct",
+          "model_identity_sha256": "5be9de8109d08c8fb831624a990e8c831909465e22d56de38ac72c43a328e057",
+          "embed_weight_head_4096_f32_sha256": "d5ad504af802b10d1e99cf075f3c37ce758a9678bd28f978c9936a316215b370",
+          "dtypes": [
+            "torch.bfloat16"
+          ],
+          "key_file_sha256_verified": true,
+          "row_count": 6
+        }
+      ],
+      "within_suite_variant_pure": true
+    },
+    "results/v18/cora_s0_7x7_anchor_diag.json": {
+      "file_sha256": "df9c254dd7d8b05458188bb78d06b518dcde76c6aee1a7c8e2422b15b2fe0b85",
+      "models": [
+        {
+          "model_tag": "qwen15",
+          "variant_id": "qwen15_base",
+          "hf_repo_id": "Qwen/Qwen2.5-1.5B",
+          "variant_kind": "base",
+          "model_identity_sha256": "6a169bb6c3e88b06ec2f3f548dee6e319b0f056d3169c06debaaa6540159fcb7",
+          "linked_via_basis_sha256": "d3a212665155bb85bfe55a32380c34f7a2f3c8d84aee7b634756aed98db2299a",
+          "embed_weight_head_4096_f32_sha256": null,
+          "dtypes": [
+            "bfloat16",
+            "float32"
+          ],
+          "key_file_sha256_verified": false,
+          "row_count": 1
+        }
+      ],
+      "within_suite_variant_pure": true
+    }
+  }
+}

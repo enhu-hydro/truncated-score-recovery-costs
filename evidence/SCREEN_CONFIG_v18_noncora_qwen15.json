@@ -1,0 +1,47 @@
+{
+  "protocol_name": "v18_noncora_4graph_qwen15_screening",
+  "stage": "exploratory_screening_1seed_fixed_4graphs",
+  "note": "Single-seed (train_seed=0) screening across 4 non-Cora multiclass graphs on Qwen2.5-1.5B (splits 3, 4) to assess cross-graph direction before committing Vicuna-7B confirmation seeds and external LLaGA ogbn-arxiv CE intervention.",
+  "primary_endpoint": "equal_weight_4graph_mean_of_learned_full_minus_direct_val_best_accuracy",
+  "secondary_endpoints": [
+    "learned_same_input_c_anchors_minus_direct_val_best",
+    "per_class_anchor_transmission_fidelity",
+    "bf16_vs_fp32_flip_rate_and_order_preservation"
+  ],
+  "decision_threshold_delta": 0.02,
+  "sensitivity_thresholds": [0.01, 0.02, 0.03],
+  "model_tag": "qwen15",
+  "datasets": ["pubmed", "actor", "wikics", "amazon_ratings"],
+  "split_ids": [3, 4],
+  "train_seeds": [0],
+  "temp_grid": [0.5, 1.0, 2.0],
+  "static_tie_break_order": [
+    "direct_hard_anchor",
+    "direct_soft_t1.0",
+    "direct_soft_t0.5",
+    "direct_soft_t2.0"
+  ],
+  "posterior_in_norm": "auto",
+  "max_prompt_len": 256,
+  "val_cap": 192,
+  "test_cap": 512,
+  "eval_batch_size": 32,
+  "fp32_audit_n": 64,
+  "fp32_audit_stratified": true,
+  "fp32_expand_triggers": [
+    "sign_flip_full_vs_direct",
+    "sign_flip_same_vs_direct",
+    "threshold_0.02_cross_full_vs_direct",
+    "threshold_0.02_cross_same_vs_direct"
+  ],
+  "rl_policy_budget": {
+    "epochs": 4,
+    "max_batches": 5,
+    "batch_size": 16,
+    "group_size": 6,
+    "cf_group_size": 0,
+    "inner_epochs": 4,
+    "total_policy_fwd_queries": 1920,
+    "total_llm_bwd_passes": 0
+  }
+}

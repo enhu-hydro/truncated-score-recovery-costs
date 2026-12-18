@@ -1,0 +1,221 @@
+{
+  "scope": "Ten conditions, hard routing, step 16. Per-condition test probe targets. No task labels.",
+  "bias_denominator": 1000,
+  "cases": {
+    "Q-Actor-s5": {
+      "source": "results/v18/blind_node_scores/qwen15__actor__s5.npz",
+      "sha256": "353969e739024d143b363cb5e4345d76d8163451fd7de88506158de7d215a190",
+      "class_count": 5,
+      "bias_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "Q-Amazon-s5": {
+      "source": "results/v18/blind_node_scores/qwen15__amazon_ratings__s5.npz",
+      "sha256": "7625488536853c0b782ad386fedbb2adb4bbe5281397de6dcd33fedf983f407e",
+      "class_count": 5,
+      "bias_numerators": [
+        -119,
+        -46,
+        0,
+        -164,
+        -76
+      ],
+      "disjoint_conflicts": [
+        [
+          431,
+          12017
+        ],
+        [
+          21775,
+          19131
+        ]
+      ],
+      "missed_by_witness": [
+        431,
+        19131
+      ],
+      "top1": 418,
+      "U1": 435,
+      "U2": 508,
+      "B": 510
+    },
+    "Q-Cora-s4": {
+      "source": "results/v18/blind_node_scores/qwen15__cora__s4.npz",
+      "sha256": "f8f034483fac6ef744f5042ab7a52e644ea5285bb94c9934fb956f9416bcb9b8",
+      "class_count": 7,
+      "bias_numerators": [
+        -2642,
+        -1950,
+        -2850,
+        -3098,
+        -2840,
+        -2621,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 374,
+      "U1": 374,
+      "U2": 447,
+      "B": 512
+    },
+    "Q-PubMed-s5": {
+      "source": "results/v18/blind_node_scores/qwen15__pubmed__s5.npz",
+      "sha256": "3ae1f92bf93eb101c2aa512e64c08b22a3057c0f8ed9aa7145503db4c0f7aa99",
+      "class_count": 3,
+      "bias_numerators": [
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "Q-WikiCS-s5": {
+      "source": "results/v18/blind_node_scores/qwen15__wikics__s5.npz",
+      "sha256": "7eb4b5da0b85f9eb2f0a4ebe37fe49299b3e09f060111a6c0ac9d27dbb775478",
+      "class_count": 10,
+      "bias_numerators": [
+        -567,
+        0,
+        -210,
+        -211,
+        -86,
+        -115,
+        0,
+        -750,
+        -796,
+        -541
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 380,
+      "U1": 414,
+      "U2": 497,
+      "B": 512
+    },
+    "V-Actor-s5": {
+      "source": "results/v18/blind_vicuna7b_node_scores/vicuna7b__actor__s5.npz",
+      "sha256": "6513cbd6021510e96041de9fa7bac0dab3db20bedd4fd709089533c25bc7f4c1",
+      "class_count": 5,
+      "bias_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "V-Amazon-s5": {
+      "source": "results/v18/blind_vicuna7b_node_scores/vicuna7b__amazon_ratings__s5.npz",
+      "sha256": "b8392b1da621797299c859cc8d57e348c45172c075d0b657b0fda0b333b30df7",
+      "class_count": 5,
+      "bias_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "V-Cora-s4": {
+      "source": "results/v18/blind_vicuna7b_node_scores/vicuna7b__cora__s4.npz",
+      "sha256": "cadfded8afcc14ae4cbfa26c293eeb65b551fb82e0144a02ad5412d4533083cf",
+      "class_count": 7,
+      "bias_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "V-PubMed-s5": {
+      "source": "results/v18/blind_vicuna7b_node_scores/vicuna7b__pubmed__s5.npz",
+      "sha256": "4ad7f036018470996c0b9b8cf0d06018b2af54db5bb1cf014e74f93b00e732da",
+      "class_count": 3,
+      "bias_numerators": [
+        0,
+        0,
+        0
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 512,
+      "U1": 512,
+      "U2": 512,
+      "B": 512
+    },
+    "V-WikiCS-s5": {
+      "source": "results/v18/blind_vicuna7b_node_scores/vicuna7b__wikics__s5.npz",
+      "sha256": "686811add3f9b181d19a0dd730ae42a14c524c143f4cc7435ab129d4d646d7f6",
+      "class_count": 10,
+      "bias_numerators": [
+        -1670,
+        0,
+        -636,
+        -568,
+        -133,
+        0,
+        -729,
+        -1108,
+        -763,
+        -1051
+      ],
+      "disjoint_conflicts": [],
+      "missed_by_witness": [],
+      "top1": 311,
+      "U1": 467,
+      "U2": 500,
+      "B": 512
+    }
+  },
+  "records_sha256": "ca300193c1c35f830387244aef229077fa227664ed184fe7e64063655049c0af",
+  "required_row": {
+    "condition": "Q-Amazon-s5",
+    "node": 431,
+    "denominator": 402653184,
+    "numerators": [
+      -31924754,
+      0,
+      -35742445,
+      -49892247,
+      -15721238
+    ]
+  }
+}

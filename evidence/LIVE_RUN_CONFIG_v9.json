@@ -1,0 +1,219 @@
+{
+  "package_state": "v9_pre_gpu_sop_hardened_rng_isolated_null_frozen_val_exact_cli_parity",
+  "pinned_environment": {
+    "hardware_target": "4x_NVIDIA_A800_80GB_bfloat16",
+    "attention_backend": "eager_mandatory",
+    "python_isolation_flags": "PYTHONPATH='' python -I -O -u",
+    "required_packages": [
+      "torch>=2.4,<2.12",
+      "transformers>=4.44,<4.52",
+      "tokenizers>=0.19,<0.22",
+      "numpy>=1.26,<3.0",
+      "scipy>=1.11,<2.0",
+      "scikit-learn>=1.3,<1.8",
+      "matplotlib>=3.8,<4.0",
+      "pymupdf>=1.24",
+      "sentencepiece>=0.2.0",
+      "protobuf>=4.25"
+    ],
+    "figure_reproducibility_contract": {
+      "sealed_renderer_versions": {
+        "matplotlib": "3.11.2",
+        "pymupdf": "1.27.2.3",
+        "pillow": "12.2.0",
+        "fonttools": "4.63.0"
+      },
+      "same_renderer_build": "0-byte SHA-256 drift across all 102 locked files after build_assets.py -> build_figures.py -> manage_r6_lifecycle.py --mode verify_final_lock without re-sealing.",
+      "cross_minor_matplotlib_3_8_to_3_11": "0-byte SHA-256 drift across all build_assets outputs (verified_numbers.json, macros_metrics.tex, tables, CSVs) and all 5 SVG figures; exact decoded RGB pixel equivalence (max_abs_pixel_diff == 0) across all 5 PNGs and 200-dpi rendered PDFs verified via manage_r6_lifecycle.py --mode verify_figure_pixels (minor matplotlib/Pillow builds may embed different TrueType subset or zlib stream bytes while producing identical pixels)."
+    }
+  },
+  "falsification_stop_loss_rules": {
+    "wave1_shared_const_null": "If gspo_cf_full fails to exceed gspo_shared_const on pooled Wave 1 primary metric or fixed-ego adjacency permutation gap_ego_fixed_nei_perm <= 0 across all 3 backbones, stop before Wave 2 and report null node-conditioning finding.",
+    "wave1_cf_vs_qmatched_isolation": "If 4+2 gspo_cf_full and 6+0 gspo_nocf_qmatched tie within 95% CI on primary accuracy/AUC while separating on counterfactual spurious_reward_gap, report exact factorial attribution rather than overclaiming accuracy gains from CF rollouts.",
+    "gnn_probe_reference_disclosure": "Every primary and Wave 1 split logs 2-layer EgoSepGCN linear-probe test accuracy/AUC (egosep_probe_test_prim) alongside frozen-LLM soft-prompt arms so graph-encoder vs frozen-LLM capacity is transparently disclosed."
+  },
+  "remote_a800_status": {
+    "gpus": "ALL_STOPPED_AT_0_PCT_PENDING_GPT_V9_GO",
+    "pre_wave1_legacy_cleanup": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/manage_r6_lifecycle.py --mode pre_run_clean --shard-root <OUT_DIR>",
+    "note": "Uses deterministic manage_r6_lifecycle.py --mode pre_run_clean (zero '|| true', unique timestamped archive, verifies pre-locked results/supp/paper3_cpu_prop3_scaling.jsonl SHA-256 and prepares isolated stage shard directories)."
+  },
+  "stage_barrier_orchestration": {
+    "rule": "Execute Pre-Clean -> Gate 0 -> Wave 1 -> Wave 2 -> Phase 5 sequentially; within parallel multi-GPU steps, capture PIDs and barrier with 'for pid in \"${pids[@]}\"; do wait \"$pid\" || exit 1; done' before running atomic_merge or gate3_completion_check.",
+    "phase_order": [
+      "remote_a800_status.pre_wave1_legacy_cleanup",
+      "gate0_commands (1 -> 2 -> parallel 3 [barrier wait] -> parallel 4 [barrier wait])",
+      "wave1_commands (parallel gpu0..3 -> wait -> atomic_merge -> gate3_completion_check)",
+      "wave2_commands (primary_675, supp_ablations_210, supp_dim_scaling_24, supp_gen_freetext_64, supp_multihop_edge_72, rev_exact_bfs_27 including single_task_classical_9rows -> wait per group -> atomic_merge -> gate3_completion_check)",
+      "phase5_commands (1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 strictly in order)"
+    ]
+  },
+  "lock_lifecycle": {
+    "pre_run_code_and_cpu_lock": {
+      "path": "PACKAGE_SHA256_LOCK.json",
+      "lock_stage": "pre_run_code_and_cpu_lock_v9",
+      "locked_file_count": 40,
+      "dev_override_required": false,
+      "note": "All 27 Python files, 11 manuscript TeX/BibTeX source files (main.tex, supplementary.tex, references.bib, sections/sec1..sec8.tex), LIVE_RUN_CONFIG_v9.json, and pre-verified CPU Prop 3 ledger (results/supp/paper3_cpu_prop3_scaling.jsonl) are locked in PACKAGE_SHA256_LOCK.json so Gate 0, Wave 1, Wave 2, Phase 5, and tests run WITHOUT RLVR_ALLOW_UNLOCKED_DEV=1."
+    },
+    "post_wave2_final_seal": "Executed explicitly by phase5_commands steps 4, 5, 6, 7 (manage_r6_lifecycle.py --mode compile_pdfs, --mode verify_phase5_outputs, --mode final_seal, --mode verify_final_lock) generating post_wave2_final_release_lock_v9 over all 102 required code, config, ledger, audit, manuscript source, asset/figure/PDF build manifest, PDF/PNG/SVG figure, and compiled PDF files."
+  },
+  "gate0_commands": {
+    "1_cpu_and_adversarial_gates": "PYTHONPATH='' python -I -u tests/test_r6_gates.py",
+    "2_npz_5split_and_wave1_train_audit": "PYTHONPATH='' python -I -O -u tests/gate0_npz_split_audit.py --data-dir <DATA_DIR> --datasets cora pubmed actor tolokers wikics roman_empire amazon_ratings minesweeper questions --wave1-datasets pubmed actor cora tolokers --min-wave1-train 120 --split-ids 0 1 2 3 4 --out-json results/supp/npz_split_integrity_audit.json",
+    "3_fp32_scorer_exactness_3backbones": [
+      "CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --data-dir <DATA_DIR> --datasets cora amazon_ratings --n-eval 32 --max-prompt-len 256 --dtype float32 --require-cuda --require-dtype float32 --assert-zero-trunc --max-v2-vs-ref-abs 0.0005 --max-v2-vs-ref-median 0.0001 --max-tv-mean 0.001 --max-flip-rate 0.0 --max-pooled-flip-rate 0.0 --out-json results/supp/scorer_diff_audit_qwen15_fp32.json",
+      "CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --data-dir <DATA_DIR> --datasets cora amazon_ratings --n-eval 32 --max-prompt-len 256 --dtype float32 --require-cuda --require-dtype float32 --assert-zero-trunc --max-v2-vs-ref-abs 0.0005 --max-v2-vs-ref-median 0.0001 --max-tv-mean 0.001 --max-flip-rate 0.0 --max-pooled-flip-rate 0.0 --out-json results/supp/scorer_diff_audit_qwen7b_fp32.json",
+      "CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --data-dir <DATA_DIR> --datasets cora amazon_ratings --n-eval 32 --max-prompt-len 256 --dtype float32 --require-cuda --require-dtype float32 --assert-zero-trunc --max-v2-vs-ref-abs 0.0005 --max-v2-vs-ref-median 0.0001 --max-tv-mean 0.001 --max-flip-rate 0.0 --max-pooled-flip-rate 0.0 --out-json results/supp/scorer_diff_audit_vicuna7b_fp32.json"
+    ],
+    "4_bf16_9dataset_eager256_audits": [
+      "CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --data-dir <DATA_DIR> --datasets cora pubmed actor tolokers wikics roman_empire amazon_ratings minesweeper questions --n-eval 64 --max-prompt-len 256 --dtype bfloat16 --require-cuda --require-dtype bfloat16 --require-9-datasets --assert-zero-trunc --max-v2-vs-ref-abs 10.0 --max-v2-vs-ref-median 0.50 --max-tv-mean 0.25 --max-flip-rate 0.25 --max-pooled-flip-rate 0.10 --out-json results/supp/scorer_diff_audit_qwen15.json",
+      "CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --data-dir <DATA_DIR> --datasets cora pubmed actor tolokers wikics roman_empire amazon_ratings minesweeper questions --n-eval 64 --max-prompt-len 256 --dtype bfloat16 --require-cuda --require-dtype bfloat16 --require-9-datasets --assert-zero-trunc --max-v2-vs-ref-abs 10.0 --max-v2-vs-ref-median 0.50 --max-tv-mean 0.25 --max-flip-rate 0.25 --max-pooled-flip-rate 0.10 --out-json results/supp/scorer_diff_audit_qwen7b.json",
+      "CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u tests/gpu_scorer_diff_audit.py --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --data-dir <DATA_DIR> --datasets cora pubmed actor tolokers wikics roman_empire amazon_ratings minesweeper questions --n-eval 64 --max-prompt-len 256 --dtype bfloat16 --require-cuda --require-dtype bfloat16 --require-9-datasets --assert-zero-trunc --max-v2-vs-ref-abs 10.0 --max-v2-vs-ref-median 0.50 --max-tv-mean 0.25 --max-flip-rate 0.25 --max-pooled-flip-rate 0.10 --out-json results/supp/scorer_diff_audit_vicuna7b.json"
+    ]
+  },
+  "wave1_commands": {
+    "total_runs": 280,
+    "arms_10_and_exact_integer_budgets": {
+      "frozen_cal_base": [
+        0,
+        0
+      ],
+      "ce_scaf_first": [
+        480,
+        480
+      ],
+      "ce_full_seq": [
+        480,
+        480
+      ],
+      "ce_cand_direct": [
+        320,
+        320
+      ],
+      "gspo_nocf_bare": [
+        1280,
+        0
+      ],
+      "gspo_nocf_matched": [
+        1280,
+        0
+      ],
+      "gspo_nocf_qmatched": [
+        1920,
+        0
+      ],
+      "gspo_shared_const": [
+        1920,
+        0
+      ],
+      "gspo_shared_nocf": [
+        1920,
+        0
+      ],
+      "gspo_cf_full": [
+        1920,
+        0
+      ]
+    },
+    "gpu_shards": {
+      "gpu0_120rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode matched_suite --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --data-dir <DATA_DIR> --datasets pubmed actor cora tolokers --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave1/rev_matched_gpu0.jsonl --eval-batch-size 128 --ce-batch-size 24 --max-batches 5 --max-prompt-len 256 --val-cap 96 --test-cap 320 --passk-eval-cap 192 --eval-samples 16",
+      "gpu1_80rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode matched_suite --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --data-dir <DATA_DIR> --datasets pubmed actor cora tolokers --split-ids 0 1 --ledger-path <OUT_DIR>/wave1/rev_matched_gpu1.jsonl --eval-batch-size 128 --ce-batch-size 24 --max-batches 5 --max-prompt-len 256 --val-cap 96 --test-cap 320 --passk-eval-cap 192 --eval-samples 16",
+      "gpu2_40rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode matched_suite --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --data-dir <DATA_DIR> --datasets pubmed actor --split-ids 0 1 --ledger-path <OUT_DIR>/wave1/rev_matched_gpu2.jsonl --eval-batch-size 64 --ce-batch-size 24 --max-batches 5 --max-prompt-len 256 --val-cap 96 --test-cap 320 --passk-eval-cap 192 --eval-samples 16",
+      "gpu3_40rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=3 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode matched_suite --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --data-dir <DATA_DIR> --datasets cora tolokers --split-ids 0 1 --ledger-path <OUT_DIR>/wave1/rev_matched_gpu3.jsonl --eval-batch-size 64 --ce-batch-size 24 --max-batches 5 --max-prompt-len 256 --val-cap 96 --test-cap 320 --passk-eval-cap 192 --eval-samples 16"
+    },
+    "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave1/rev_matched_gpu0.jsonl <OUT_DIR>/wave1/rev_matched_gpu1.jsonl <OUT_DIR>/wave1/rev_matched_gpu2.jsonl <OUT_DIR>/wave1/rev_matched_gpu3.jsonl --output results/supp/rev_matched_suite.jsonl --expect-rows 280 --expect-suite matched_280",
+    "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/rev_matched_suite.jsonl --expect-scorer-ver v2_aligned_pos_ids --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 280 --expect-suite matched_280 --expect-matched-complete --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+  },
+  "wave2_commands": {
+    "primary_675": {
+      "total_runs": 675,
+      "gpu0_275rows": [
+        "set -euo pipefail; for ds in cora pubmed actor minesweeper tolokers wikics amazon_ratings roman_empire questions; do CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu0.jsonl --eval-batch-size 192 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done",
+        "set -euo pipefail; for ds in cora pubmed; do CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu0.jsonl --eval-batch-size 64 --kv-chunk-rows 48 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done"
+      ],
+      "gpu1_150rows": "set -euo pipefail; for ds in cora pubmed actor minesweeper tolokers wikics; do CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done",
+      "gpu2_150rows": [
+        "set -euo pipefail; for ds in amazon_ratings roman_empire questions; do CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu2.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done",
+        "set -euo pipefail; for ds in actor minesweeper tolokers; do CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu2.jsonl --eval-batch-size 64 --kv-chunk-rows 48 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done"
+      ],
+      "gpu3_100rows": "set -euo pipefail; for ds in roman_empire wikics amazon_ratings questions; do CUDA_VISIBLE_DEVICES=3 PYTHONPATH='' python -I -O -u run_rlvr_gpu.py --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 3 4 --ledger-path <OUT_DIR>/wave2_primary/primary_gpu3.jsonl --eval-batch-size 64 --kv-chunk-rows 48 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25; done",
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_primary/primary_gpu0.jsonl <OUT_DIR>/wave2_primary/primary_gpu1.jsonl <OUT_DIR>/wave2_primary/primary_gpu2.jsonl <OUT_DIR>/wave2_primary/primary_gpu3.jsonl --output results/paper3_r6_primary.jsonl --expect-rows 675 --expect-suite primary_675",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/paper3_r6_primary.jsonl --expect-scorer-ver v2_aligned_pos_ids --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 675 --expect-suite primary_675 --expect-primary-complete --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "supp_ablations_210": {
+      "total_runs": 210,
+      "gpu0_126rows": [
+        "set -euo pipefail; for ds in cora tolokers amazon_ratings roman_empire; do CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode ablations --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_ablations/ablations_gpu0.jsonl --eval-batch-size 192 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35; done",
+        "set -euo pipefail; for ds in cora tolokers; do CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode ablations --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_ablations/ablations_gpu0.jsonl --eval-batch-size 64 --kv-chunk-rows 48 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35; done"
+      ],
+      "gpu1_42rows": "set -euo pipefail; for ds in cora tolokers; do CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode ablations --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_ablations/ablations_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35; done",
+      "gpu3_42rows": "set -euo pipefail; for ds in amazon_ratings roman_empire; do CUDA_VISIBLE_DEVICES=3 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode ablations --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_ablations/ablations_gpu3.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 16 --ce-epochs 4 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35; done",
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_ablations/ablations_gpu0.jsonl <OUT_DIR>/wave2_ablations/ablations_gpu1.jsonl <OUT_DIR>/wave2_ablations/ablations_gpu3.jsonl --output results/supp/supp_ablations_r6.jsonl --expect-rows 210 --expect-suite ablations_210",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/supp_ablations_r6.jsonl --expect-scorer-ver v2_aligned_pos_ids --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 210 --expect-suite ablations_210 --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "supp_dim_scaling_24": {
+      "total_runs": 24,
+      "gpu0_12rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode dim_scaling --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset cora --data-path <DATA_DIR>/cora.npz --split-ids 0 --dims 16 64 256 1024 --ledger-path <OUT_DIR>/wave2_dim/dim_scaling_gpu0.jsonl --eval-batch-size 192 --kv-chunk-rows 512 --rl-batch-size 16 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35",
+      "gpu1_12rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode dim_scaling --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset cora --data-path <DATA_DIR>/cora.npz --split-ids 0 --dims 16 64 256 1024 --ledger-path <OUT_DIR>/wave2_dim/dim_scaling_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --rl-batch-size 16 --rl-epochs 5 --inner-epochs 4 --max-batches 14 --max-prompt-len 256 --val-eval-cap 512 --passk-eval-cap 192 --eval-samples 16 --group-size 6 --cf-group-size 3 --sample-temp 0.25 --cal-steps 35",
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_dim/dim_scaling_gpu0.jsonl <OUT_DIR>/wave2_dim/dim_scaling_gpu1.jsonl --output results/supp/supp_dim_scaling_r6.jsonl --expect-rows 24 --expect-suite dim_scaling_24",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/supp_dim_scaling_r6.jsonl --expect-scorer-ver v2_aligned_pos_ids --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 24 --expect-suite dim_scaling_24 --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "supp_gen_freetext_64": {
+      "total_runs": 64,
+      "gpu0_24rows": "set -euo pipefail; for ds in cora tolokers; do CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode gen_freetext --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_freetext/gen_freetext_gpu0.jsonl --eval-batch-size 192 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-eval-cap 64 --gen-samples 8 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64; done",
+      "gpu1_24rows": "set -euo pipefail; for ds in cora tolokers; do CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode gen_freetext --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_freetext/gen_freetext_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-eval-cap 64 --gen-samples 8 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64; done",
+      "gpu2_16rows": "set -euo pipefail; for ds in cora tolokers; do CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode gen_freetext --require-cuda --model-path <MODEL_DIR>/vicuna7b --model-tag vicuna7b --dataset $ds --data-path <DATA_DIR>/${ds}.npz --split-ids 0 1 --ledger-path <OUT_DIR>/wave2_freetext/gen_freetext_gpu2.jsonl --eval-batch-size 64 --kv-chunk-rows 48 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-eval-cap 64 --gen-samples 8 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64; done",
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_freetext/gen_freetext_gpu0.jsonl <OUT_DIR>/wave2_freetext/gen_freetext_gpu1.jsonl <OUT_DIR>/wave2_freetext/gen_freetext_gpu2.jsonl --output results/supp/supp_gen_freetext_r6.jsonl --expect-rows 64 --expect-suite gen_freetext_64",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/supp_gen_freetext_r6.jsonl --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 64 --expect-suite gen_freetext_64 --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "supp_multihop_edge_72": {
+      "total_runs": 72,
+      "gpu0_36rows": [
+        "set -euo pipefail; CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode multihop_edge --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset cora --data-path <DATA_DIR>/cora.npz --task-type both --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_multihop/multihop_gpu0.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-samples 4 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64",
+        "set -euo pipefail; CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode multihop_edge --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --dataset tolokers --data-path <DATA_DIR>/tolokers.npz --task-type edge_explanation --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_multihop/multihop_gpu0.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-samples 4 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64"
+      ],
+      "gpu1_36rows": [
+        "set -euo pipefail; CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode multihop_edge --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset cora --data-path <DATA_DIR>/cora.npz --task-type both --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_multihop/multihop_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-samples 4 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64",
+        "set -euo pipefail; CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_supp_gpu.py --mode multihop_edge --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --dataset tolokers --data-path <DATA_DIR>/tolokers.npz --task-type edge_explanation --split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_multihop/multihop_gpu1.jsonl --eval-batch-size 128 --kv-chunk-rows 512 --ce-batch-size 24 --rl-batch-size 8 --ce-epochs 4 --rl-epochs 4 --inner-epochs 4 --max-batches 10 --group-size 4 --cf-group-size 2 --max-prompt-len 256 --gen-samples 4 --gen-max-new-tokens 80 --gen-temp 0.6 --gen-chunk-size 64"
+      ],
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_multihop/multihop_gpu0.jsonl <OUT_DIR>/wave2_multihop/multihop_gpu1.jsonl --output results/supp/supp_multihop_r6.jsonl --expect-rows 72 --expect-suite multihop_edge_72",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/supp_multihop_r6.jsonl --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 72 --expect-suite multihop_edge_72 --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "rev_exact_bfs_27": {
+      "total_runs": 27,
+      "single_task_classical_9rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=2 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode exact_bfs_classical --require-cuda --data-dir <DATA_DIR> --classical-out-json results/supp/rev_exact_bfs_classical.json",
+      "gpu0_9rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=0 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode exact_bfs_multihop --require-cuda --model-path <MODEL_DIR>/qwen15 --model-tag qwen15 --data-dir <DATA_DIR> --bfs-tasks cora_exact_2hop --bfs-split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_bfs/rev_bfs_gpu0.jsonl --max-prompt-len 256",
+      "gpu1_18rows": "set -euo pipefail; CUDA_VISIBLE_DEVICES=1 PYTHONPATH='' python -I -O -u run_rlvr_rev_gpu.py --mode exact_bfs_multihop --require-cuda --model-path <MODEL_DIR>/qwen7b --model-tag qwen7b --data-dir <DATA_DIR> --bfs-tasks cora_exact_2hop cora_edge_explanation --bfs-split-ids 0 1 2 --ledger-path <OUT_DIR>/wave2_bfs/rev_bfs_gpu1.jsonl --max-prompt-len 256",
+      "atomic_merge": "set -euo pipefail; PYTHONPATH='' python -I -O -u tests/merge_shards_atomic.py --inputs <OUT_DIR>/wave2_bfs/rev_bfs_gpu0.jsonl <OUT_DIR>/wave2_bfs/rev_bfs_gpu1.jsonl --output results/supp/rev_exact_bfs_multihop.jsonl --expect-rows 27 --expect-suite exact_bfs_27",
+      "gate3_completion_check": "PYTHONPATH='' python -I -O -u tests/spot_check_ledger.py results/supp/rev_exact_bfs_multihop.jsonl --expect-attn-impl eager --max-trunc 0.0 --max-suffix-change 0.0 --expect-rows 27 --expect-suite exact_bfs_27 --split-audit-json results/supp/npz_split_integrity_audit.json --scorer-audit-dir results/supp"
+    },
+    "supp_ledger_reconciliation_394_total": {
+      "pre_locked_cpu_24": {
+        "results/supp/paper3_cpu_prop3_scaling.jsonl": 24,
+        "sha256": "ce777a746dc848a200ef16e97adbc25f7e49c19fe43324ea2c74e3d8c4b43efd"
+      },
+      "regenerated_wave2_gpu_supp_370": {
+        "results/supp/supp_ablations_r6.jsonl": 210,
+        "results/supp/supp_dim_scaling_r6.jsonl": 24,
+        "results/supp/supp_gen_freetext_r6.jsonl": 64,
+        "results/supp/supp_multihop_r6.jsonl": 72
+      },
+      "expected_build_assets_supp_total": 394,
+      "separate_top_level_ledgers": {
+        "results/paper3_r6_primary.jsonl": 675,
+        "results/supp/rev_matched_suite.jsonl": 280,
+        "results/supp/rev_exact_bfs_multihop.jsonl": 27,
+        "results/supp/rev_exact_bfs_classical.json": 9
+      }
+    }
+  },
+  "phase5_commands": {
+    "1_cpu_theory_and_forensics": "PYTHONPATH='' python -I -O -u run_rlvr_rev_cpu.py --out-json results/supp/rev_cpu_theory_and_baselines.json",
+    "2_build_assets": "PYTHONPATH='' python -I -O -u manuscript/scripts/build_assets.py",
+    "3_build_figures": "PYTHONPATH='' python -I -O -u manuscript/scripts/build_figures.py",
+    "4_compile_manuscript_pdfs": "PYTHONPATH='' python -I -O -u tests/manage_r6_lifecycle.py --mode compile_pdfs",
+    "5_verify_phase5_outputs": "PYTHONPATH='' python -I -O -u tests/manage_r6_lifecycle.py --mode verify_phase5_outputs",
+    "6_final_release_seal": "PYTHONPATH='' python -I -O -u tests/manage_r6_lifecycle.py --mode final_seal --lock-out PACKAGE_SHA256_LOCK.json",
+    "7_verify_final_release_lock": "PYTHONPATH='' python -I -O -u tests/manage_r6_lifecycle.py --mode verify_final_lock --lock-path PACKAGE_SHA256_LOCK.json"
+  }
+}

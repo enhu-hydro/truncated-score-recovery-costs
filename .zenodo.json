@@ -1,0 +1,21 @@
+{
+  "title": "Replication code and archived score tables for \"Attainable recovery costs from truncated score tables\"",
+  "upload_type": "software",
+  "description": "Offline reproducibility archive accompanying the Discrete Optimization manuscript \"Attainable recovery costs from truncated score tables\" by En Hu. Includes exact rational hyperplane-arrangement and finite-grid lattice solvers, deterministic variable-class feedback-arc-set hardness checks, five parametric synthetic matching benchmark families, vector figure generators, and archived five-class evaluation logs and verification certificates with SHA-256 integrity checks. Pretrained language-model weights and external raw graph training suites are not redistributed.",
+  "creators": [
+    {
+      "name": "Hu, En",
+      "affiliation": "School of Mathematics, Hohai University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "combinatorial optimization",
+    "maximum feasible subsystem",
+    "difference constraints",
+    "partial identification",
+    "bipartite matching",
+    "query complexity",
+    "reproducibility"
+  ]
+}

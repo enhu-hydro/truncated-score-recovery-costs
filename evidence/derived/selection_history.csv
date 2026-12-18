@@ -1,0 +1,6 @@
+arm,pairs,changed,max_abs
+ce_baseline,135,84,0.0140845070
+frozen_base,0,0,0.0000000000
+gspo_no_nsr,135,84,0.0136718750
+gspo_nsr,135,89,0.0131455399
+unnorm_ppo,135,80,0.0409121395

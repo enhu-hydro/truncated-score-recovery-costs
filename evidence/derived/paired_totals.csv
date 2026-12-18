@@ -1,0 +1,2 @@
+winners,mixed,top,one,two,three,centroid,both,both_true,nc_only,nc_only_true,name_only,name_only_true,neither,neither_true,oracle_correct,centroid_correct,changed,fixed,broken,both_wrong_changed,max_centroid_outputs,unique_nc_only,triple_outputs,columns_positive,columns_tied
+56,10,4555,4762,5024,5120,5102,4755,3166,347,250,7,4,11,9,3193,3418,364,252,27,85,3,345,4,9,47

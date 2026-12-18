@@ -1,0 +1,72 @@
+{
+  "protocol_name": "v18_preregistered_blind_2x2_multiseed_and_second_backbone",
+  "frozen_before_opening_unseen_splits": true,
+  "audit_reference": "RLVR-Graph_v18_独立核查与路线决策.md Section 4 (Items 3-4)",
+  "unseen_splits": {
+    "cora": 4,
+    "pubmed": 5,
+    "actor": 5,
+    "wikics": 5,
+    "amazon_ratings": 5
+  },
+  "intact_normal_control": {
+    "dataset": "pubmed",
+    "split_id": 3
+  },
+  "factorial_2x2": {
+    "factor_a_calibration_steps_same_trajectory": [16, 64],
+    "factor_b_frozen_readout_rules": [
+      "orig_mean_lp",
+      "total_seq_lp",
+      "minus_val_unp"
+    ],
+    "diagnostic_val_calibrated_decoder_reported_separately": "val_nearest_centroid",
+    "invariants": [
+      "basis_16 and basis_64 come from the exact same AdamW trajectory starting from cal_seed = split_id * 97 + 12345",
+      "extra_b residual anchors are identical between basis_16 and basis_64",
+      "basis_16 matches v17 _build_per_split_basis_lowmem bit-for-bit",
+      "frozen encoder/probe, val_eval_idx, test_eval_idx, and CandidateLabelScorer class order are strictly identical across all factors",
+      "all readout parameters (unprompted val mean and val anchor centroids) are estimated strictly on val_eval_idx with zero access to y_test or test probe predictions"
+    ]
+  },
+  "preregistered_hypotheses": {
+    "H1_length_asymmetry_cora": "On unseen cora split 4, if 16-step default argmax misreads 1-token Theory (<20% fidelity), minus_val_unp and 64-step calibration will each raise Theory fidelity to >=95% and overall probe agreement to >=98%.",
+    "H2_equal_length_and_multiclass_offsets": "On unseen non-Cora split 5 cells where 16-step default argmax loses >=5 pp probe agreement: (a) total_seq_lp will NOT resolve equal-length label pairs (e.g. PubMed L=7 vs L=7); (b) 64-step calibration on the same trajectory will raise default-argmax probe agreement by >=10 pp or to >=95%; (c) val_nearest_centroid (diagnostic decoder) will achieve >=95% probe agreement whenever relative score shape preserves anchor identity.",
+    "H3_normal_anchor_preservation": "On intact splits where 16-step default argmax already achieves >=99% probe agreement (including pubmed split 3 normal control and actor split 5), 64-step default argmax and val_nearest_centroid will incur <=1.0 pp accuracy drop on normal anchors; any regression caused by minus_val_unp on intact splits is explicitly measured and reported.",
+    "H4_multiseed_direct_vs_learned": "Across unseen non-Cora split 5 with independent policy training seeds [0, 1] (1,920 queries each), direct_val_best (both 16-step default and 64-step/fixed readout) will maintain higher accuracy than learned_same_input_c_anchors (with per-seed mean and std reported), and minus_val_unp will remain unreliable/harmful on learned_full_hv_all_anchors.",
+    "H5_second_backbone_vicuna7b": "On a distinct non-Qwen architecture (lmsys/vicuna-7b-v1.5, Llama-2 7B) over unseen cora split 4, pubmed split 5, and wikics split 5, calibrated anchors transmit probe predictions under the same frozen 2x2 rules, and zero-training direct routing matches or outperforms 1,920-query learned_same_input_c_anchors."
+  },
+  "part1_qwen15": {
+    "model_tag": "qwen15",
+    "model_hf_id": "Qwen/Qwen2.5-1.5B",
+    "val_cap": 192,
+    "test_cap": 512,
+    "eval_batch_size": 32,
+    "cal_micro_bs": 4,
+    "cal_kv_chunk": 32,
+    "eval_kv_chunk": 64,
+    "cells_2x2": [
+      {"dataset": "pubmed", "split_id": 3, "role": "intact_normal_control", "learned_same_seeds": [], "learned_full_seeds": [], "run_cxc_val_diag": true},
+      {"dataset": "cora", "split_id": 4, "role": "unseen_blind_dev_transfer", "learned_same_seeds": [0, 1], "learned_full_seeds": [0], "run_cxc_val_diag": true},
+      {"dataset": "pubmed", "split_id": 5, "role": "unseen_blind_noncora", "learned_same_seeds": [0, 1], "learned_full_seeds": [0, 1], "run_cxc_val_diag": true},
+      {"dataset": "actor", "split_id": 5, "role": "unseen_blind_noncora", "learned_same_seeds": [0, 1], "learned_full_seeds": [], "run_cxc_val_diag": false},
+      {"dataset": "wikics", "split_id": 5, "role": "unseen_blind_noncora", "learned_same_seeds": [0, 1], "learned_full_seeds": [0, 1], "run_cxc_val_diag": false},
+      {"dataset": "amazon_ratings", "split_id": 5, "role": "unseen_blind_noncora", "learned_same_seeds": [0, 1], "learned_full_seeds": [], "run_cxc_val_diag": false}
+    ]
+  },
+  "part2_vicuna7b": {
+    "model_tag": "vicuna7b",
+    "model_hf_id": "lmsys/vicuna-7b-v1.5",
+    "val_cap": 128,
+    "test_cap": 256,
+    "eval_batch_size": 16,
+    "cal_micro_bs": 2,
+    "cal_kv_chunk": 8,
+    "eval_kv_chunk": 16,
+    "cells_2x2": [
+      {"dataset": "cora", "split_id": 4, "role": "second_backbone_blind_gate2", "learned_same_seeds": [0, 1], "learned_full_seeds": [], "run_cxc_val_diag": true},
+      {"dataset": "pubmed", "split_id": 5, "role": "second_backbone_blind", "learned_same_seeds": [0, 1], "learned_full_seeds": [], "run_cxc_val_diag": true},
+      {"dataset": "wikics", "split_id": 5, "role": "second_backbone_blind", "learned_same_seeds": [0, 1], "learned_full_seeds": [], "run_cxc_val_diag": false}
+    ]
+  }
+}

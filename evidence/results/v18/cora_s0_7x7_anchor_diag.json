@@ -1,0 +1,524 @@
+{
+  "dataset": "cora",
+  "split_id": 0,
+  "data_file_sha256": "cd5a8cdb123e64a226a1b07a38af5d0f64717e970cc06a76bd217493cc217201",
+  "split_mask_sha256": "ce85a04b57680740055e25afcaa4f07b6010550760df46eee8c88f0359dd9a5e",
+  "basis_sha256": "d3a212665155bb85bfe55a32380c34f7a2f3c8d84aee7b634756aed98db2299a",
+  "probe_sha256": "63b277d4782668df76e81cfc8d717db4d0d878fd7705155e614f31dc516dc0e8",
+  "basis_matches_prior_s0_ts0": true,
+  "probe_matches_prior_s0_ts0": false,
+  "n_val_diag": 63,
+  "val_diag_node_ids": [
+    1401,
+    2001,
+    2285,
+    1560,
+    1236,
+    1735,
+    1240,
+    1637,
+    2132,
+    1012,
+    1573,
+    1351,
+    19,
+    2599,
+    980,
+    2618,
+    355,
+    1335,
+    2086,
+    2361,
+    1833,
+    1357,
+    1752,
+    1027,
+    2180,
+    1212,
+    1658,
+    1110,
+    1065,
+    1226,
+    173,
+    1483,
+    590,
+    737,
+    1619,
+    2166,
+    466,
+    2463,
+    1913,
+    2095,
+    2661,
+    821,
+    508,
+    1819,
+    580,
+    1309,
+    1682,
+    576,
+    1246,
+    2259,
+    2013,
+    2130,
+    493,
+    1153,
+    344,
+    258,
+    2553,
+    620,
+    1042,
+    346,
+    47,
+    144,
+    916
+  ],
+  "class_names": [
+    "Case_Based",
+    "Genetic_Algorithms",
+    "Neural_Networks",
+    "Probabilistic_Methods",
+    "Reinforcement_Learning",
+    "Rule_Learning",
+    "Theory"
+  ],
+  "class_token_lengths": [
+    3,
+    3,
+    4,
+    5,
+    4,
+    3,
+    1
+  ],
+  "class_token_seqs": [
+    [
+      11538,
+      1668,
+      1475
+    ],
+    [
+      74126,
+      40812,
+      18980
+    ],
+    [
+      60477,
+      1604,
+      2349,
+      82
+    ],
+    [
+      25627,
+      12762,
+      4532,
+      44844,
+      82
+    ],
+    [
+      46069,
+      10927,
+      2351,
+      16526
+    ],
+    [
+      18100,
+      2351,
+      16526
+    ],
+    [
+      30435
+    ]
+  ],
+  "unprompted_mean_scores": [
+    -0.912,
+    -1.3731,
+    -0.566,
+    -0.3063,
+    -0.737,
+    -0.7608,
+    -2.9369
+  ],
+  "unprompted_pred_counts": [
+    0,
+    0,
+    0,
+    63,
+    0,
+    0,
+    0
+  ],
+  "readout_matrix_7x7_bf16": [
+    [
+      63,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      63,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      63,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      63,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      63,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      63,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      63,
+      0,
+      0,
+      0
+    ]
+  ],
+  "mean_scores_7x7_bf16": [
+    [
+      -2.0738,
+      -5.2498,
+      -4.5414,
+      -4.752,
+      -3.7668,
+      -3.5135,
+      -10.14
+    ],
+    [
+      -1.4515,
+      -0.315,
+      -1.6738,
+      -1.4302,
+      -1.6516,
+      -1.8649,
+      -6.5759
+    ],
+    [
+      -3.2347,
+      -5.1253,
+      -1.4614,
+      -2.5988,
+      -3.5979,
+      -6.1142,
+      -13.1638
+    ],
+    [
+      -9.3421,
+      -7.8285,
+      -8.3844,
+      -1.8066,
+      -8.6301,
+      -10.8151,
+      -9.4347
+    ],
+    [
+      -2.8471,
+      -2.4852,
+      -1.7616,
+      -1.6034,
+      -0.5809,
+      -2.3319,
+      -7.1333
+    ],
+    [
+      -1.362,
+      -1.8453,
+      -0.9743,
+      -0.5998,
+      -1.3578,
+      -0.2505,
+      -4.6148
+    ],
+    [
+      -1.1715,
+      -1.7637,
+      -0.6485,
+      -0.469,
+      -0.7588,
+      -1.2736,
+      -0.6676
+    ]
+  ],
+  "mean_delta_vs_unprompted_7x7_bf16": [
+    [
+      -1.1618,
+      -3.8766,
+      -3.9754,
+      -4.4457,
+      -3.0298,
+      -2.7527,
+      -7.2031
+    ],
+    [
+      -0.5395,
+      1.0581,
+      -1.1079,
+      -1.1239,
+      -0.9146,
+      -1.104,
+      -3.6389
+    ],
+    [
+      -2.3227,
+      -3.7521,
+      -0.8954,
+      -2.2925,
+      -2.8609,
+      -5.3534,
+      -10.2268
+    ],
+    [
+      -8.43,
+      -6.4554,
+      -7.8185,
+      -1.5004,
+      -7.8931,
+      -10.0543,
+      -6.4977
+    ],
+    [
+      -1.9351,
+      -1.1121,
+      -1.1957,
+      -1.2971,
+      0.1561,
+      -1.5711,
+      -4.1963
+    ],
+    [
+      -0.4499,
+      -0.4721,
+      -0.4083,
+      -0.2935,
+      -0.6208,
+      0.5103,
+      -1.6779
+    ],
+    [
+      -0.2595,
+      -0.3905,
+      -0.0825,
+      -0.1627,
+      -0.0218,
+      -0.5127,
+      2.2694
+    ]
+  ],
+  "per_anchor_summary": {
+    "anchor_0_Case_Based": {
+      "token_len": 3,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -0.912031352519989,
+      "precal_mean_own_score": -1.04855477809906,
+      "postcal_mean_own_score": -2.073822021484375,
+      "cal_gain_own_nats": -1.025267243385315,
+      "margin_own_minus_best_other_mean": 1.4396886825561523,
+      "margin_own_minus_best_other_min": 1.1280698776245117,
+      "margin_own_minus_best_other_max": 1.9745523929595947,
+      "top_predicted_class": 0,
+      "top_predicted_count": 63
+    },
+    "anchor_1_Genetic_Algorithms": {
+      "token_len": 3,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -1.3731343746185303,
+      "precal_mean_own_score": -1.7494515180587769,
+      "postcal_mean_own_score": -0.31502097845077515,
+      "cal_gain_own_nats": 1.4344305992126465,
+      "margin_own_minus_best_other_mean": 1.1121214628219604,
+      "margin_own_minus_best_other_min": 1.0577335357666016,
+      "margin_own_minus_best_other_max": 1.1579315662384033,
+      "top_predicted_class": 1,
+      "top_predicted_count": 63
+    },
+    "anchor_2_Neural_Networks": {
+      "token_len": 4,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -0.5659523010253906,
+      "precal_mean_own_score": -0.7338047623634338,
+      "postcal_mean_own_score": -1.4613666534423828,
+      "cal_gain_own_nats": -0.7275620102882385,
+      "margin_own_minus_best_other_mean": 1.1334370374679565,
+      "margin_own_minus_best_other_min": 0.7384743690490723,
+      "margin_own_minus_best_other_max": 1.6537824869155884,
+      "top_predicted_class": 2,
+      "top_predicted_count": 63
+    },
+    "anchor_3_Probabilistic_Methods": {
+      "token_len": 5,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -0.30627334117889404,
+      "precal_mean_own_score": -0.48366329073905945,
+      "postcal_mean_own_score": -1.806646704673767,
+      "cal_gain_own_nats": -1.3229831457138062,
+      "margin_own_minus_best_other_mean": 6.021848201751709,
+      "margin_own_minus_best_other_min": 5.702034950256348,
+      "margin_own_minus_best_other_max": 6.275238513946533,
+      "top_predicted_class": 3,
+      "top_predicted_count": 63
+    },
+    "anchor_4_Reinforcement_Learning": {
+      "token_len": 4,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -0.7370002865791321,
+      "precal_mean_own_score": -0.9812991619110107,
+      "postcal_mean_own_score": -0.5808988213539124,
+      "cal_gain_own_nats": 0.4004003405570984,
+      "margin_own_minus_best_other_mean": 1.0224761962890625,
+      "margin_own_minus_best_other_min": 0.9315623641014099,
+      "margin_own_minus_best_other_max": 1.1216472387313843,
+      "top_predicted_class": 4,
+      "top_predicted_count": 63
+    },
+    "anchor_5_Rule_Learning": {
+      "token_len": 3,
+      "nominal_readout_rate": 1.0,
+      "nominal_readout_count": 63,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -0.7608132362365723,
+      "precal_mean_own_score": -1.0009241104125977,
+      "postcal_mean_own_score": -0.25046712160110474,
+      "cal_gain_own_nats": 0.7504569888114929,
+      "margin_own_minus_best_other_mean": 0.3493153154850006,
+      "margin_own_minus_best_other_min": 0.24349108338356018,
+      "margin_own_minus_best_other_max": 0.46691393852233887,
+      "top_predicted_class": 5,
+      "top_predicted_count": 63
+    },
+    "anchor_6_Theory": {
+      "token_len": 1,
+      "nominal_readout_rate": 0.0,
+      "nominal_readout_count": 0,
+      "n_nodes": 63,
+      "unprompted_mean_own_score": -2.9369356632232666,
+      "precal_mean_own_score": -6.131197452545166,
+      "postcal_mean_own_score": -0.6675645112991333,
+      "cal_gain_own_nats": 5.463632106781006,
+      "margin_own_minus_best_other_mean": -0.19858092069625854,
+      "margin_own_minus_best_other_min": -0.3342847228050232,
+      "margin_own_minus_best_other_max": -0.05932319164276123,
+      "top_predicted_class": 3,
+      "top_predicted_count": 63
+    }
+  },
+  "fp32_unpadded_verification": {
+    "anchor_3_Probabilistic_Methods": {
+      "n_nodes": 63,
+      "fp32_pred_counts": [
+        0,
+        0,
+        0,
+        63,
+        0,
+        0,
+        0
+      ],
+      "bf16_pred_counts": [
+        0,
+        0,
+        0,
+        63,
+        0,
+        0,
+        0
+      ],
+      "bf16_vs_fp32_top1_flips": 0,
+      "fp32_mean_scores": [
+        -8.5248,
+        -7.4194,
+        -8.3955,
+        -1.7997,
+        -8.2185,
+        -10.5862,
+        -9.1593
+      ],
+      "fp32_cls3_minus_cls6_mean": 7.359587669372559,
+      "fp32_cls3_minus_cls6_min": 7.0359954833984375,
+      "fp32_cls3_minus_cls6_max": 7.574007511138916
+    },
+    "anchor_6_Theory": {
+      "n_nodes": 63,
+      "fp32_pred_counts": [
+        0,
+        0,
+        0,
+        63,
+        0,
+        0,
+        0
+      ],
+      "bf16_pred_counts": [
+        0,
+        0,
+        0,
+        63,
+        0,
+        0,
+        0
+      ],
+      "bf16_vs_fp32_top1_flips": 0,
+      "fp32_mean_scores": [
+        -1.166,
+        -1.695,
+        -0.6169,
+        -0.4504,
+        -0.815,
+        -1.3108,
+        -0.8312
+      ],
+      "fp32_cls3_minus_cls6_mean": 0.3807263672351837,
+      "fp32_cls3_minus_cls6_min": 0.23831766843795776,
+      "fp32_cls3_minus_cls6_max": 0.45114633440971375
+    }
+  },
+  "wall_sec": 63.091815714000404
+}

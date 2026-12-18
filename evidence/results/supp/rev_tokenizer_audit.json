@@ -1,0 +1,2987 @@
+{
+  "models": {
+    "qwen15": {
+      "tokenizer_hashes": {
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      "scaffold_token_len": 17,
+      "datasets": {
+        "actor": {
+          "num_classes": 5,
+          "class_names": [
+            "Actor_Cluster_A",
+            "Actor_Cluster_B",
+            "Actor_Cluster_C",
+            "Actor_Cluster_D",
+            "Actor_Cluster_E"
+          ],
+          "token_seqs": [
+            [
+              24718,
+              85110,
+              4993,
+              1566
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              1668
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              920
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              1557
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              2089
+            ]
+          ],
+          "first_token_ids": [
+            24718,
+            24718,
+            24718,
+            24718,
+            24718
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "amazon_ratings": {
+          "num_classes": 5,
+          "class_names": [
+            "3.5_Stars",
+            "4.0_Stars",
+            "4.5_Stars",
+            "5.0_Stars_Standard",
+            "5.0_Stars_Top"
+          ],
+          "token_seqs": [
+            [
+              220,
+              18,
+              13,
+              20,
+              62,
+              61028
+            ],
+            [
+              220,
+              19,
+              13,
+              15,
+              62,
+              61028
+            ],
+            [
+              220,
+              19,
+              13,
+              20,
+              62,
+              61028
+            ],
+            [
+              220,
+              20,
+              13,
+              15,
+              62,
+              61028,
+              62,
+              19781
+            ],
+            [
+              220,
+              20,
+              13,
+              15,
+              62,
+              61028,
+              94819
+            ]
+          ],
+          "first_token_ids": [
+            220,
+            220,
+            220,
+            220,
+            220
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "chameleon": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              16,
+              2351,
+              363,
+              477
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              17,
+              2351,
+              363
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              18,
+              1245,
+              23090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              19,
+              2039,
+              1090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              20,
+              2039,
+              7504
+            ]
+          ],
+          "first_token_ids": [
+            36981,
+            36981,
+            36981,
+            36981,
+            36981
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "cora": {
+          "num_classes": 7,
+          "class_names": [
+            "Case_Based",
+            "Genetic_Algorithms",
+            "Neural_Networks",
+            "Probabilistic_Methods",
+            "Reinforcement_Learning",
+            "Rule_Learning",
+            "Theory"
+          ],
+          "token_seqs": [
+            [
+              11538,
+              1668,
+              1475
+            ],
+            [
+              74126,
+              40812,
+              18980
+            ],
+            [
+              60477,
+              1604,
+              2349,
+              82
+            ],
+            [
+              25627,
+              12762,
+              4532,
+              44844,
+              82
+            ],
+            [
+              46069,
+              10927,
+              2351,
+              16526
+            ],
+            [
+              18100,
+              2351,
+              16526
+            ],
+            [
+              30435
+            ]
+          ],
+          "first_token_ids": [
+            11538,
+            74126,
+            60477,
+            25627,
+            46069,
+            18100,
+            30435
+          ],
+          "distinct_first_tokens": 7,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "minesweeper": {
+          "num_classes": 2,
+          "class_names": [
+            "Safe_Cell",
+            "Mine"
+          ],
+          "token_seqs": [
+            [
+              22291,
+              54454
+            ],
+            [
+              30683
+            ]
+          ],
+          "first_token_ids": [
+            22291,
+            30683
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "ogbn_arxiv": {
+          "num_classes": 40,
+          "class_names": [
+            "cs.NA",
+            "cs.MM",
+            "cs.LO",
+            "cs.CY",
+            "cs.CR",
+            "cs.DC",
+            "cs.HC",
+            "cs.CE",
+            "cs.NI",
+            "cs.CC",
+            "cs.AI",
+            "cs.MA",
+            "cs.GL",
+            "cs.NE",
+            "cs.SC",
+            "cs.AR",
+            "cs.CV",
+            "cs.GR",
+            "cs.ET",
+            "cs.SY",
+            "cs.CG",
+            "cs.OH",
+            "cs.PL",
+            "cs.SE",
+            "cs.LG",
+            "cs.SI",
+            "cs.RO",
+            "cs.IT",
+            "cs.PF",
+            "cs.CL",
+            "cs.IR",
+            "cs.MS",
+            "cs.FL",
+            "cs.DS",
+            "cs.OS",
+            "cs.GT",
+            "cs.DB",
+            "cs.DL",
+            "cs.DM",
+            "cs.SD"
+          ],
+          "token_seqs": [
+            [
+              10532,
+              2067,
+              32
+            ],
+            [
+              10532,
+              53438
+            ],
+            [
+              10532,
+              1214,
+              46
+            ],
+            [
+              10532,
+              727,
+              56
+            ],
+            [
+              10532,
+              87171
+            ],
+            [
+              10532,
+              909,
+              34
+            ],
+            [
+              10532,
+              3839,
+              34
+            ],
+            [
+              10532,
+              727,
+              36
+            ],
+            [
+              10532,
+              2067,
+              40
+            ],
+            [
+              10532,
+              727,
+              34
+            ],
+            [
+              10532,
+              88778
+            ],
+            [
+              10532,
+              1321,
+              32
+            ],
+            [
+              10532,
+              36475
+            ],
+            [
+              10532,
+              2067,
+              36
+            ],
+            [
+              10532,
+              53519
+            ],
+            [
+              10532,
+              69751
+            ],
+            [
+              10532,
+              98219
+            ],
+            [
+              10532,
+              1224,
+              49
+            ],
+            [
+              10532,
+              13,
+              1348
+            ],
+            [
+              10532,
+              808,
+              56
+            ],
+            [
+              10532,
+              91658
+            ],
+            [
+              10532,
+              8382,
+              39
+            ],
+            [
+              10532,
+              35355
+            ],
+            [
+              10532,
+              26080
+            ],
+            [
+              10532,
+              1214,
+              38
+            ],
+            [
+              10532,
+              808,
+              40
+            ],
+            [
+              10532,
+              13,
+              1285
+            ],
+            [
+              10532,
+              85111
+            ],
+            [
+              10532,
+              1069,
+              37
+            ],
+            [
+              10532,
+              35908
+            ],
+            [
+              10532,
+              2447,
+              49
+            ],
+            [
+              10532,
+              1321,
+              50
+            ],
+            [
+              10532,
+              991,
+              43
+            ],
+            [
+              10532,
+              909,
+              50
+            ],
+            [
+              10532,
+              57054
+            ],
+            [
+              10532,
+              1224,
+              51
+            ],
+            [
+              10532,
+              22537
+            ],
+            [
+              10532,
+              909,
+              43
+            ],
+            [
+              10532,
+              909,
+              44
+            ],
+            [
+              10532,
+              808,
+              35
+            ]
+          ],
+          "first_token_ids": [
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "pubmed": {
+          "num_classes": 3,
+          "class_names": [
+            "Diabetes_Mellitus_Experimental",
+            "Diabetes_Mellitus_Type_1",
+            "Diabetes_Mellitus_Type_2"
+          ],
+          "token_seqs": [
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              62531,
+              25513
+            ],
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              13729,
+              62,
+              16
+            ],
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              13729,
+              62,
+              17
+            ]
+          ],
+          "first_token_ids": [
+            52589,
+            52589,
+            52589
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "questions": {
+          "num_classes": 2,
+          "class_names": [
+            "Active_User",
+            "Inactive_User"
+          ],
+          "token_seqs": [
+            [
+              9905,
+              31339
+            ],
+            [
+              758,
+              3028,
+              31339
+            ]
+          ],
+          "first_token_ids": [
+            9905,
+            758
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "roman_empire": {
+          "num_classes": 18,
+          "class_names": [
+            "root",
+            "nsubj",
+            "obj",
+            "obl",
+            "amod",
+            "advmod",
+            "nmod",
+            "conj",
+            "cc",
+            "case",
+            "det",
+            "mark",
+            "aux",
+            "aux_pass",
+            "nsubj_pass",
+            "compound",
+            "acl",
+            "other_dep"
+          ],
+          "token_seqs": [
+            [
+              3704
+            ],
+            [
+              308,
+              78014
+            ],
+            [
+              2839
+            ],
+            [
+              93344
+            ],
+            [
+              1079,
+              347
+            ],
+            [
+              3358,
+              2593
+            ],
+            [
+              308,
+              2593
+            ],
+            [
+              16491
+            ],
+            [
+              12527
+            ],
+            [
+              1142
+            ],
+            [
+              3392
+            ],
+            [
+              1868
+            ],
+            [
+              10047
+            ],
+            [
+              10047,
+              15464
+            ],
+            [
+              308,
+              78014,
+              15464
+            ],
+            [
+              23628
+            ],
+            [
+              57120
+            ],
+            [
+              1008,
+              49258
+            ]
+          ],
+          "first_token_ids": [
+            3704,
+            308,
+            2839,
+            93344,
+            1079,
+            3358,
+            308,
+            16491,
+            12527,
+            1142,
+            3392,
+            1868,
+            10047,
+            10047,
+            308,
+            23628,
+            57120,
+            1008
+          ],
+          "distinct_first_tokens": 15,
+          "full_collision": false,
+          "partial_collision": true
+        },
+        "squirrel": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              16,
+              2351,
+              363,
+              477
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              17,
+              2351,
+              363
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              18,
+              1245,
+              23090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              19,
+              2039,
+              1090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              20,
+              2039,
+              7504
+            ]
+          ],
+          "first_token_ids": [
+            36981,
+            36981,
+            36981,
+            36981,
+            36981
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "tolokers": {
+          "num_classes": 2,
+          "class_names": [
+            "Not_Banned",
+            "Banned"
+          ],
+          "token_seqs": [
+            [
+              2806,
+              1668,
+              7295
+            ],
+            [
+              425,
+              7295
+            ]
+          ],
+          "first_token_ids": [
+            2806,
+            425
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "wikics": {
+          "num_classes": 10,
+          "class_names": [
+            "Computational_Linguistics",
+            "Databases",
+            "Operating_Systems",
+            "Computer_Architecture",
+            "Computer_Security",
+            "Internet_Protocols",
+            "Computer_File_Systems",
+            "Distributed_Computing_Architecture",
+            "Web_Technology",
+            "Programming_Language_Topics"
+          ],
+          "token_seqs": [
+            [
+              91928,
+              2351,
+              12810,
+              5589
+            ],
+            [
+              422,
+              23822
+            ],
+            [
+              35133,
+              25363,
+              82
+            ],
+            [
+              17407,
+              1566,
+              49066,
+              41134
+            ],
+            [
+              17407,
+              1098,
+              18429
+            ],
+            [
+              8031,
+              1088,
+              4640,
+              22018
+            ],
+            [
+              17407,
+              34061,
+              25363,
+              82
+            ],
+            [
+              43955,
+              16946,
+              628,
+              287,
+              1566,
+              49066,
+              41134
+            ],
+            [
+              4895,
+              1139,
+              68,
+              2125,
+              2449
+            ],
+            [
+              38424,
+              2351,
+              2616,
+              94819,
+              1211
+            ]
+          ],
+          "first_token_ids": [
+            91928,
+            422,
+            35133,
+            17407,
+            17407,
+            8031,
+            17407,
+            43955,
+            4895,
+            38424
+          ],
+          "distinct_first_tokens": 8,
+          "full_collision": false,
+          "partial_collision": true
+        }
+      }
+    },
+    "qwen7b": {
+      "tokenizer_hashes": {
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "special_tokens_map.json": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59"
+      },
+      "scaffold_token_len": 17,
+      "datasets": {
+        "actor": {
+          "num_classes": 5,
+          "class_names": [
+            "Actor_Cluster_A",
+            "Actor_Cluster_B",
+            "Actor_Cluster_C",
+            "Actor_Cluster_D",
+            "Actor_Cluster_E"
+          ],
+          "token_seqs": [
+            [
+              24718,
+              85110,
+              4993,
+              1566
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              1668
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              920
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              1557
+            ],
+            [
+              24718,
+              85110,
+              4993,
+              2089
+            ]
+          ],
+          "first_token_ids": [
+            24718,
+            24718,
+            24718,
+            24718,
+            24718
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "amazon_ratings": {
+          "num_classes": 5,
+          "class_names": [
+            "3.5_Stars",
+            "4.0_Stars",
+            "4.5_Stars",
+            "5.0_Stars_Standard",
+            "5.0_Stars_Top"
+          ],
+          "token_seqs": [
+            [
+              220,
+              18,
+              13,
+              20,
+              62,
+              61028
+            ],
+            [
+              220,
+              19,
+              13,
+              15,
+              62,
+              61028
+            ],
+            [
+              220,
+              19,
+              13,
+              20,
+              62,
+              61028
+            ],
+            [
+              220,
+              20,
+              13,
+              15,
+              62,
+              61028,
+              62,
+              19781
+            ],
+            [
+              220,
+              20,
+              13,
+              15,
+              62,
+              61028,
+              94819
+            ]
+          ],
+          "first_token_ids": [
+            220,
+            220,
+            220,
+            220,
+            220
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "chameleon": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              16,
+              2351,
+              363,
+              477
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              17,
+              2351,
+              363
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              18,
+              1245,
+              23090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              19,
+              2039,
+              1090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              20,
+              2039,
+              7504
+            ]
+          ],
+          "first_token_ids": [
+            36981,
+            36981,
+            36981,
+            36981,
+            36981
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "cora": {
+          "num_classes": 7,
+          "class_names": [
+            "Case_Based",
+            "Genetic_Algorithms",
+            "Neural_Networks",
+            "Probabilistic_Methods",
+            "Reinforcement_Learning",
+            "Rule_Learning",
+            "Theory"
+          ],
+          "token_seqs": [
+            [
+              11538,
+              1668,
+              1475
+            ],
+            [
+              74126,
+              40812,
+              18980
+            ],
+            [
+              60477,
+              1604,
+              2349,
+              82
+            ],
+            [
+              25627,
+              12762,
+              4532,
+              44844,
+              82
+            ],
+            [
+              46069,
+              10927,
+              2351,
+              16526
+            ],
+            [
+              18100,
+              2351,
+              16526
+            ],
+            [
+              30435
+            ]
+          ],
+          "first_token_ids": [
+            11538,
+            74126,
+            60477,
+            25627,
+            46069,
+            18100,
+            30435
+          ],
+          "distinct_first_tokens": 7,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "minesweeper": {
+          "num_classes": 2,
+          "class_names": [
+            "Safe_Cell",
+            "Mine"
+          ],
+          "token_seqs": [
+            [
+              22291,
+              54454
+            ],
+            [
+              30683
+            ]
+          ],
+          "first_token_ids": [
+            22291,
+            30683
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "ogbn_arxiv": {
+          "num_classes": 40,
+          "class_names": [
+            "cs.NA",
+            "cs.MM",
+            "cs.LO",
+            "cs.CY",
+            "cs.CR",
+            "cs.DC",
+            "cs.HC",
+            "cs.CE",
+            "cs.NI",
+            "cs.CC",
+            "cs.AI",
+            "cs.MA",
+            "cs.GL",
+            "cs.NE",
+            "cs.SC",
+            "cs.AR",
+            "cs.CV",
+            "cs.GR",
+            "cs.ET",
+            "cs.SY",
+            "cs.CG",
+            "cs.OH",
+            "cs.PL",
+            "cs.SE",
+            "cs.LG",
+            "cs.SI",
+            "cs.RO",
+            "cs.IT",
+            "cs.PF",
+            "cs.CL",
+            "cs.IR",
+            "cs.MS",
+            "cs.FL",
+            "cs.DS",
+            "cs.OS",
+            "cs.GT",
+            "cs.DB",
+            "cs.DL",
+            "cs.DM",
+            "cs.SD"
+          ],
+          "token_seqs": [
+            [
+              10532,
+              2067,
+              32
+            ],
+            [
+              10532,
+              53438
+            ],
+            [
+              10532,
+              1214,
+              46
+            ],
+            [
+              10532,
+              727,
+              56
+            ],
+            [
+              10532,
+              87171
+            ],
+            [
+              10532,
+              909,
+              34
+            ],
+            [
+              10532,
+              3839,
+              34
+            ],
+            [
+              10532,
+              727,
+              36
+            ],
+            [
+              10532,
+              2067,
+              40
+            ],
+            [
+              10532,
+              727,
+              34
+            ],
+            [
+              10532,
+              88778
+            ],
+            [
+              10532,
+              1321,
+              32
+            ],
+            [
+              10532,
+              36475
+            ],
+            [
+              10532,
+              2067,
+              36
+            ],
+            [
+              10532,
+              53519
+            ],
+            [
+              10532,
+              69751
+            ],
+            [
+              10532,
+              98219
+            ],
+            [
+              10532,
+              1224,
+              49
+            ],
+            [
+              10532,
+              13,
+              1348
+            ],
+            [
+              10532,
+              808,
+              56
+            ],
+            [
+              10532,
+              91658
+            ],
+            [
+              10532,
+              8382,
+              39
+            ],
+            [
+              10532,
+              35355
+            ],
+            [
+              10532,
+              26080
+            ],
+            [
+              10532,
+              1214,
+              38
+            ],
+            [
+              10532,
+              808,
+              40
+            ],
+            [
+              10532,
+              13,
+              1285
+            ],
+            [
+              10532,
+              85111
+            ],
+            [
+              10532,
+              1069,
+              37
+            ],
+            [
+              10532,
+              35908
+            ],
+            [
+              10532,
+              2447,
+              49
+            ],
+            [
+              10532,
+              1321,
+              50
+            ],
+            [
+              10532,
+              991,
+              43
+            ],
+            [
+              10532,
+              909,
+              50
+            ],
+            [
+              10532,
+              57054
+            ],
+            [
+              10532,
+              1224,
+              51
+            ],
+            [
+              10532,
+              22537
+            ],
+            [
+              10532,
+              909,
+              43
+            ],
+            [
+              10532,
+              909,
+              44
+            ],
+            [
+              10532,
+              808,
+              35
+            ]
+          ],
+          "first_token_ids": [
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532,
+            10532
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "pubmed": {
+          "num_classes": 3,
+          "class_names": [
+            "Diabetes_Mellitus_Experimental",
+            "Diabetes_Mellitus_Type_1",
+            "Diabetes_Mellitus_Type_2"
+          ],
+          "token_seqs": [
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              62531,
+              25513
+            ],
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              13729,
+              62,
+              16
+            ],
+            [
+              52589,
+              1245,
+              613,
+              35791,
+              13729,
+              62,
+              17
+            ]
+          ],
+          "first_token_ids": [
+            52589,
+            52589,
+            52589
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "questions": {
+          "num_classes": 2,
+          "class_names": [
+            "Active_User",
+            "Inactive_User"
+          ],
+          "token_seqs": [
+            [
+              9905,
+              31339
+            ],
+            [
+              758,
+              3028,
+              31339
+            ]
+          ],
+          "first_token_ids": [
+            9905,
+            758
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "roman_empire": {
+          "num_classes": 18,
+          "class_names": [
+            "root",
+            "nsubj",
+            "obj",
+            "obl",
+            "amod",
+            "advmod",
+            "nmod",
+            "conj",
+            "cc",
+            "case",
+            "det",
+            "mark",
+            "aux",
+            "aux_pass",
+            "nsubj_pass",
+            "compound",
+            "acl",
+            "other_dep"
+          ],
+          "token_seqs": [
+            [
+              3704
+            ],
+            [
+              308,
+              78014
+            ],
+            [
+              2839
+            ],
+            [
+              93344
+            ],
+            [
+              1079,
+              347
+            ],
+            [
+              3358,
+              2593
+            ],
+            [
+              308,
+              2593
+            ],
+            [
+              16491
+            ],
+            [
+              12527
+            ],
+            [
+              1142
+            ],
+            [
+              3392
+            ],
+            [
+              1868
+            ],
+            [
+              10047
+            ],
+            [
+              10047,
+              15464
+            ],
+            [
+              308,
+              78014,
+              15464
+            ],
+            [
+              23628
+            ],
+            [
+              57120
+            ],
+            [
+              1008,
+              49258
+            ]
+          ],
+          "first_token_ids": [
+            3704,
+            308,
+            2839,
+            93344,
+            1079,
+            3358,
+            308,
+            16491,
+            12527,
+            1142,
+            3392,
+            1868,
+            10047,
+            10047,
+            308,
+            23628,
+            57120,
+            1008
+          ],
+          "distinct_first_tokens": 15,
+          "full_collision": false,
+          "partial_collision": true
+        },
+        "squirrel": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              16,
+              2351,
+              363,
+              477
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              17,
+              2351,
+              363
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              18,
+              1245,
+              23090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              19,
+              2039,
+              1090
+            ],
+            [
+              36981,
+              1139,
+              1268,
+              62,
+              20,
+              2039,
+              7504
+            ]
+          ],
+          "first_token_ids": [
+            36981,
+            36981,
+            36981,
+            36981,
+            36981
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "tolokers": {
+          "num_classes": 2,
+          "class_names": [
+            "Not_Banned",
+            "Banned"
+          ],
+          "token_seqs": [
+            [
+              2806,
+              1668,
+              7295
+            ],
+            [
+              425,
+              7295
+            ]
+          ],
+          "first_token_ids": [
+            2806,
+            425
+          ],
+          "distinct_first_tokens": 2,
+          "full_collision": false,
+          "partial_collision": false
+        },
+        "wikics": {
+          "num_classes": 10,
+          "class_names": [
+            "Computational_Linguistics",
+            "Databases",
+            "Operating_Systems",
+            "Computer_Architecture",
+            "Computer_Security",
+            "Internet_Protocols",
+            "Computer_File_Systems",
+            "Distributed_Computing_Architecture",
+            "Web_Technology",
+            "Programming_Language_Topics"
+          ],
+          "token_seqs": [
+            [
+              91928,
+              2351,
+              12810,
+              5589
+            ],
+            [
+              422,
+              23822
+            ],
+            [
+              35133,
+              25363,
+              82
+            ],
+            [
+              17407,
+              1566,
+              49066,
+              41134
+            ],
+            [
+              17407,
+              1098,
+              18429
+            ],
+            [
+              8031,
+              1088,
+              4640,
+              22018
+            ],
+            [
+              17407,
+              34061,
+              25363,
+              82
+            ],
+            [
+              43955,
+              16946,
+              628,
+              287,
+              1566,
+              49066,
+              41134
+            ],
+            [
+              4895,
+              1139,
+              68,
+              2125,
+              2449
+            ],
+            [
+              38424,
+              2351,
+              2616,
+              94819,
+              1211
+            ]
+          ],
+          "first_token_ids": [
+            91928,
+            422,
+            35133,
+            17407,
+            17407,
+            8031,
+            17407,
+            43955,
+            4895,
+            38424
+          ],
+          "distinct_first_tokens": 8,
+          "full_collision": false,
+          "partial_collision": true
+        }
+      }
+    },
+    "vicuna7b": {
+      "tokenizer_hashes": {
+        "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+        "tokenizer_config.json": "1cbc84c8a5b41e0ec24e0da66677773569fb0ccfa753d5d184e343e2ec3815a0",
+        "special_tokens_map.json": "719833ff26ac897a3ec8ed946028a135de2a351470af59b4008744ab1f0ee9b7"
+      },
+      "scaffold_token_len": 20,
+      "datasets": {
+        "actor": {
+          "num_classes": 5,
+          "class_names": [
+            "Actor_Cluster_A",
+            "Actor_Cluster_B",
+            "Actor_Cluster_C",
+            "Actor_Cluster_D",
+            "Actor_Cluster_E"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              319,
+              2801,
+              29918,
+              6821,
+              5402,
+              29918,
+              29909
+            ],
+            [
+              29871,
+              319,
+              2801,
+              29918,
+              6821,
+              5402,
+              29918,
+              29933
+            ],
+            [
+              29871,
+              319,
+              2801,
+              29918,
+              6821,
+              5402,
+              29918,
+              29907
+            ],
+            [
+              29871,
+              319,
+              2801,
+              29918,
+              6821,
+              5402,
+              29918,
+              29928
+            ],
+            [
+              29871,
+              319,
+              2801,
+              29918,
+              6821,
+              5402,
+              29918,
+              29923
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "amazon_ratings": {
+          "num_classes": 5,
+          "class_names": [
+            "3.5_Stars",
+            "4.0_Stars",
+            "4.5_Stars",
+            "5.0_Stars_Standard",
+            "5.0_Stars_Top"
+          ],
+          "token_seqs": [
+            [
+              259,
+              29941,
+              29889,
+              29945,
+              29918,
+              855,
+              1503
+            ],
+            [
+              259,
+              29946,
+              29889,
+              29900,
+              29918,
+              855,
+              1503
+            ],
+            [
+              259,
+              29946,
+              29889,
+              29945,
+              29918,
+              855,
+              1503
+            ],
+            [
+              259,
+              29945,
+              29889,
+              29900,
+              29918,
+              855,
+              1503,
+              29918,
+              15449
+            ],
+            [
+              259,
+              29945,
+              29889,
+              29900,
+              29918,
+              855,
+              1503,
+              29918,
+              7031
+            ]
+          ],
+          "first_token_ids": [
+            259,
+            259,
+            259,
+            259,
+            259
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "chameleon": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29896,
+              29918,
+              29931,
+              340,
+              342
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29906,
+              29918,
+              29931,
+              340
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29941,
+              29918,
+              19302,
+              1974
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29946,
+              29918,
+              16382
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29945,
+              29918,
+              16382,
+              342
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "cora": {
+          "num_classes": 7,
+          "class_names": [
+            "Case_Based",
+            "Genetic_Algorithms",
+            "Neural_Networks",
+            "Probabilistic_Methods",
+            "Reinforcement_Learning",
+            "Rule_Learning",
+            "Theory"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              11733,
+              29918,
+              29933,
+              1463
+            ],
+            [
+              29871,
+              5739,
+              7492,
+              29918,
+              22461,
+              12404
+            ],
+            [
+              29871,
+              2448,
+              3631,
+              29918,
+              13724,
+              29879
+            ],
+            [
+              29871,
+              1019,
+              29890,
+              4427,
+              4695,
+              29918,
+              26112
+            ],
+            [
+              29871,
+              18334,
+              1454,
+              13561,
+              29918,
+              29931,
+              799,
+              1076
+            ],
+            [
+              29871,
+              27308,
+              29918,
+              29931,
+              799,
+              1076
+            ],
+            [
+              29871,
+              24134
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "minesweeper": {
+          "num_classes": 2,
+          "class_names": [
+            "Safe_Cell",
+            "Mine"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              5701,
+              1725,
+              29918,
+              4617
+            ],
+            [
+              29871,
+              26833
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "ogbn_arxiv": {
+          "num_classes": 40,
+          "class_names": [
+            "cs.NA",
+            "cs.MM",
+            "cs.LO",
+            "cs.CY",
+            "cs.CR",
+            "cs.DC",
+            "cs.HC",
+            "cs.CE",
+            "cs.NI",
+            "cs.CC",
+            "cs.AI",
+            "cs.MA",
+            "cs.GL",
+            "cs.NE",
+            "cs.SC",
+            "cs.AR",
+            "cs.CV",
+            "cs.GR",
+            "cs.ET",
+            "cs.SY",
+            "cs.CG",
+            "cs.OH",
+            "cs.PL",
+            "cs.SE",
+            "cs.LG",
+            "cs.SI",
+            "cs.RO",
+            "cs.IT",
+            "cs.PF",
+            "cs.CL",
+            "cs.IR",
+            "cs.MS",
+            "cs.FL",
+            "cs.DS",
+            "cs.OS",
+            "cs.GT",
+            "cs.DB",
+            "cs.DL",
+            "cs.DM",
+            "cs.SD"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              5939,
+              29889,
+              3521
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              7428
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              3927
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              29907,
+              29979
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              11341
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              12696
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              19127
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              4741
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              12916
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              4174
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              23869
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              1529
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              7239
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              8186
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              7187
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              1718
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              15633
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              14345
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              2544
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              14816
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              11135
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              23170
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              7390
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              1660
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              29931,
+              29954
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              5425
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              1672
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              1806
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              13691
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              6154
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              8193
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              4345
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              10536
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              8452
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              3267
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              23799
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              4051
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              19558
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              23560
+            ],
+            [
+              29871,
+              5939,
+              29889,
+              7230
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "pubmed": {
+          "num_classes": 3,
+          "class_names": [
+            "Diabetes_Mellitus_Experimental",
+            "Diabetes_Mellitus_Type_1",
+            "Diabetes_Mellitus_Type_2"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              4671,
+              370,
+              10778,
+              29918,
+              29924,
+              514,
+              277,
+              375,
+              29918,
+              1252,
+              27910
+            ],
+            [
+              29871,
+              4671,
+              370,
+              10778,
+              29918,
+              29924,
+              514,
+              277,
+              375,
+              29918,
+              1542,
+              29918,
+              29896
+            ],
+            [
+              29871,
+              4671,
+              370,
+              10778,
+              29918,
+              29924,
+              514,
+              277,
+              375,
+              29918,
+              1542,
+              29918,
+              29906
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "questions": {
+          "num_classes": 2,
+          "class_names": [
+            "Active_User",
+            "Inactive_User"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              10731,
+              29918,
+              2659
+            ],
+            [
+              29871,
+              512,
+              4925,
+              29918,
+              2659
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "roman_empire": {
+          "num_classes": 18,
+          "class_names": [
+            "root",
+            "nsubj",
+            "obj",
+            "obl",
+            "amod",
+            "advmod",
+            "nmod",
+            "conj",
+            "cc",
+            "case",
+            "det",
+            "mark",
+            "aux",
+            "aux_pass",
+            "nsubj_pass",
+            "compound",
+            "acl",
+            "other_dep"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              3876
+            ],
+            [
+              29871,
+              302,
+              1491,
+              29926
+            ],
+            [
+              29871,
+              5446
+            ],
+            [
+              29871,
+              704,
+              29880
+            ],
+            [
+              29871,
+              626,
+              397
+            ],
+            [
+              29871,
+              3061,
+              1545
+            ],
+            [
+              29871,
+              302,
+              1545
+            ],
+            [
+              29871,
+              9589
+            ],
+            [
+              29871,
+              21759
+            ],
+            [
+              29871,
+              1206
+            ],
+            [
+              29871,
+              1439
+            ],
+            [
+              29871,
+              2791
+            ],
+            [
+              29871,
+              3479
+            ],
+            [
+              29871,
+              3479,
+              29918,
+              3364
+            ],
+            [
+              29871,
+              302,
+              1491,
+              29926,
+              29918,
+              3364
+            ],
+            [
+              29871,
+              752,
+              618
+            ],
+            [
+              29871,
+              263,
+              695
+            ],
+            [
+              29871,
+              916,
+              29918,
+              2716
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "squirrel": {
+          "num_classes": 5,
+          "class_names": [
+            "Traffic_Tier_1_Lowest",
+            "Traffic_Tier_2_Low",
+            "Traffic_Tier_3_Medium",
+            "Traffic_Tier_4_High",
+            "Traffic_Tier_5_Highest"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29896,
+              29918,
+              29931,
+              340,
+              342
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29906,
+              29918,
+              29931,
+              340
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29941,
+              29918,
+              19302,
+              1974
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29946,
+              29918,
+              16382
+            ],
+            [
+              29871,
+              3201,
+              2416,
+              29918,
+              29911,
+              631,
+              29918,
+              29945,
+              29918,
+              16382,
+              342
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "tolokers": {
+          "num_classes": 2,
+          "class_names": [
+            "Not_Banned",
+            "Banned"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              2216,
+              29918,
+              29933,
+              11310
+            ],
+            [
+              29871,
+              350,
+              11310
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        },
+        "wikics": {
+          "num_classes": 10,
+          "class_names": [
+            "Computational_Linguistics",
+            "Databases",
+            "Operating_Systems",
+            "Computer_Architecture",
+            "Computer_Security",
+            "Internet_Protocols",
+            "Computer_File_Systems",
+            "Distributed_Computing_Architecture",
+            "Web_Technology",
+            "Programming_Language_Topics"
+          ],
+          "token_seqs": [
+            [
+              29871,
+              11796,
+              1288,
+              29918,
+              29931,
+              6202,
+              6765
+            ],
+            [
+              29871,
+              13373,
+              370,
+              2129
+            ],
+            [
+              29871,
+              6607,
+              1218,
+              29918,
+              3924,
+              29879
+            ],
+            [
+              29871,
+              20972,
+              29918,
+              13197,
+              14819
+            ],
+            [
+              29871,
+              20972,
+              29918,
+              13228
+            ],
+            [
+              29871,
+              4685,
+              29918,
+              17830,
+              29879
+            ],
+            [
+              29871,
+              20972,
+              29918,
+              2283,
+              29918,
+              3924,
+              29879
+            ],
+            [
+              29871,
+              6652,
+              7541,
+              29918,
+              20606,
+              292,
+              29918,
+              13197,
+              14819
+            ],
+            [
+              29871,
+              2563,
+              29918,
+              7141,
+              3049,
+              3002
+            ],
+            [
+              29871,
+              7835,
+              4056,
+              29918,
+              21233,
+              29918,
+              7031,
+              1199
+            ]
+          ],
+          "first_token_ids": [
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871,
+            29871
+          ],
+          "distinct_first_tokens": 1,
+          "full_collision": true,
+          "partial_collision": false
+        }
+      }
+    }
+  }
+}

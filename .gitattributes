@@ -1,0 +1,2 @@
+# Preserve exact byte-for-byte LF line endings for SHA256SUMS.txt checks across OSes
+* -text

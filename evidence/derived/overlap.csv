@@ -1,0 +1,6 @@
+graph,split,classes,nodes,train,val,test,different_probes,screen_overlap,old_masks
+Actor,s5,5,7600,3648,2432,1520,23,71,332
+Amazon,s5,5,24492,12246,6123,6123,83,16,383
+Cora,s4,7,2708,1626,542,540,0,0,512
+PubMed,s5,3,19717,11830,3944,3943,26,17,369
+WikiCS,s5,10,11701,580,1769,5847,22,91,512
